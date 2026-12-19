@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-10T10:30:16Z",
+  "transcripts": {
+    "/Users/alexshapiro/.cursor/projects/Users-alexshapiro-TOOLS-mcpfs/agent-transcripts/2342b263-6ff6-44e1-b447-e99bf63a329e/2342b263-6ff6-44e1-b447-e99bf63a329e.jsonl": {
+      "mtimeMs": 1796898555651,
+      "lastProcessedAt": "2026-12-10T10:30:16Z"
+    },
+    "/Users/alexshapiro/.cursor/projects/Users-alexshapiro-TOOLS-mcpfs/agent-transcripts/2342b263-6ff6-44e1-b447-e99bf63a329e/subagents/25e35fe3-8aa1-4ec2-bc40-5fda690a8f6a.jsonl": {
+      "mtimeMs": 1796890781774,
+      "lastProcessedAt": "2026-12-10T10:30:16Z"
+    },
+    "/Users/alexshapiro/.cursor/projects/Users-alexshapiro-TOOLS-mcpfs/agent-transcripts/2342b263-6ff6-44e1-b447-e99bf63a329e/subagents/58be4064-2f6c-49fd-affc-fdd78677d5f4.jsonl": {
+      "mtimeMs": 1796898612040,
+      "lastProcessedAt": "2026-12-10T10:30:16Z"
+    },
+    "/Users/alexshapiro/.cursor/projects/Users-alexshapiro-TOOLS-mcpfs/agent-transcripts/2342b263-6ff6-44e1-b447-e99bf63a329e/subagents/59039a1d-c4c7-4d2f-868e-dfefd3857aa9.jsonl": {
+      "mtimeMs": 1796893025367,
+      "lastProcessedAt": "2026-12-10T10:30:16Z"
+    },
+    "/Users/alexshapiro/.cursor/projects/Users-alexshapiro-TOOLS-mcpfs/agent-transcripts/2342b263-6ff6-44e1-b447-e99bf63a329e/subagents/66afd400-941c-444b-9a4b-def55f68aa65.jsonl": {
+      "mtimeMs": 1796885949576,
+      "lastProcessedAt": "2026-12-10T10:30:16Z"
+    },
+    "/Users/alexshapiro/.cursor/projects/Users-alexshapiro-TOOLS-mcpfs/agent-transcripts/2342b263-6ff6-44e1-b447-e99bf63a329e/subagents/6ff2283f-0fe0-4ddd-95ff-d2a02f0271ba.jsonl": {
+      "mtimeMs": 1796885835342,
+      "lastProcessedAt": "2026-12-10T10:30:16Z"
+    },
+    "/Users/alexshapiro/.cursor/projects/Users-alexshapiro-TOOLS-mcpfs/agent-transcripts/2342b263-6ff6-44e1-b447-e99bf63a329e/subagents/938aa0e7-b6b8-44ce-84ad-568880f0cfc5.jsonl": {
+      "mtimeMs": 1796886377353,
+      "lastProcessedAt": "2026-12-10T10:30:16Z"
+    },
+    "/Users/alexshapiro/.cursor/projects/Users-alexshapiro-TOOLS-mcpfs/agent-transcripts/2342b263-6ff6-44e1-b447-e99bf63a329e/subagents/98c8ba4d-c800-4134-a613-d3447e898ed3.jsonl": {
+      "mtimeMs": 1796891293605,
+      "lastProcessedAt": "2026-12-10T10:30:16Z"
+    },
+    "/Users/alexshapiro/.cursor/projects/Users-alexshapiro-TOOLS-mcpfs/agent-transcripts/2342b263-6ff6-44e1-b447-e99bf63a329e/subagents/a0436caf-da3e-4923-adc6-123175b41bba.jsonl": {
+      "mtimeMs": 1796889493604,
+      "lastProcessedAt": "2026-12-10T10:30:16Z"
+    },
+    "/Users/alexshapiro/.cursor/projects/Users-alexshapiro-TOOLS-mcpfs/agent-transcripts/2342b263-6ff6-44e1-b447-e99bf63a329e/subagents/e0db486a-b096-489f-9f90-bbcfe39b74d2.jsonl": {
+      "mtimeMs": 1796891122459,
+      "lastProcessedAt": "2026-12-10T10:30:16Z"
+    },
+    "/Users/alexshapiro/.cursor/projects/Users-alexshapiro-TOOLS-mcpfs/agent-transcripts/2342b263-6ff6-44e1-b447-e99bf63a329e/subagents/e95d8b16-b499-4331-9400-5e992c3bdfe7.jsonl": {
+      "mtimeMs": 1796894357973,
+      "lastProcessedAt": "2026-12-10T10:30:16Z"
+    },
+    "/Users/alexshapiro/.cursor/projects/Users-alexshapiro-TOOLS-mcpfs/agent-transcripts/2342b263-6ff6-44e1-b447-e99bf63a329e/subagents/eb407bb0-33e5-4b35-b791-9c6b3a575383.jsonl": {
+      "mtimeMs": 1796886023526,
+      "lastProcessedAt": "2026-12-10T10:30:16Z"
+    },
+    "/Users/alexshapiro/.cursor/projects/Users-alexshapiro-TOOLS-mcpfs/agent-transcripts/2342b263-6ff6-44e1-b447-e99bf63a329e/subagents/ed77a390-67a3-47cd-9f48-703570d11cf4.jsonl": {
+      "mtimeMs": 1796893833238,
+      "lastProcessedAt": "2026-12-10T10:30:16Z"
+    },
+    "/Users/alexshapiro/.cursor/projects/Users-alexshapiro-TOOLS-mcpfs/agent-transcripts/2342b263-6ff6-44e1-b447-e99bf63a329e/subagents/ef1697b7-9cdf-4b0e-8684-220a8b445c6c.jsonl": {
+      "mtimeMs": 1796890318442,
+      "lastProcessedAt": "2026-12-10T10:30:16Z"
+    }
+  },
+  "lastProcessedAt": "2026-12-10T10:30:16Z"
+}

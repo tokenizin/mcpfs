@@ -1,0 +1,1565 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>SUN&amp;POOL — Автоматизация бэк-офиса строительства</title>
+  <script>
+    (function () {
+      try {
+        var key = "sp-brief-theme";
+        var saved = localStorage.getItem(key);
+        var theme = saved === "dark" || saved === "light"
+          ? saved
+          : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Manrope:wght@400;600&display=swap&subset=latin,cyrillic" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.min.js" integrity="sha384-rbtjAdnIQE/aQJGEgXrVUlMibdfTSa4PQju4HDhN3sR2PmaKFzhEafuePsl9H/9I" crossorigin="anonymous"></script>
+  <style>
+    :root {
+      --deep-tide: #071c24;
+      --deep-tide-raised: #0e2a35;
+      --mineral: #e8e5dc;
+      --limestone: #f6f4ee;
+      --basalt: #293238;
+      --basalt-soft: #4a555c;
+      --whitewater: #ffffff;
+      --lagoon: #0f6670;
+      --lagoon-deep: #0a4a52;
+      --aqua-light: #8bd9d4;
+      --aqua-pale: #b5e8e4;
+      --sun-sienna: #a05621;
+      --sun-sienna-deep: #8a4a1c;
+      --sun-tan: #d09060;
+      --pool-teal: #408080;
+      --font-display: "Cormorant Garamond", "Times New Roman", serif;
+      --font-body: "Manrope", system-ui, sans-serif;
+      --lq-text: var(--basalt);
+      --lq-text-dim: var(--basalt-soft);
+      --lq-heading: var(--deep-tide);
+      --lq-heading-2: var(--lagoon-deep);
+      --lq-heading-3: var(--lagoon);
+      --lq-tint: rgba(255, 255, 255, 0.55);
+      --lq-tint-deep: rgba(246, 244, 238, 0.22);
+      --lq-rim-hi: rgba(255, 255, 255, 0.9);
+      --lq-rim-lo: rgba(255, 255, 255, 0.3);
+      --lq-shadow: 0 22px 50px rgba(7, 28, 36, 0.2), 0 4px 12px rgba(7, 28, 36, 0.1);
+      --lq-edge: rgba(255, 255, 255, 0.7);
+      --lq-accent: var(--lagoon);
+      --lq-action: var(--sun-sienna-deep);
+      --lq-chip-bg: color-mix(in srgb, var(--whitewater) 78%, transparent);
+      --lq-chip-fg: var(--lagoon-deep);
+      --lq-feat-bg: color-mix(in srgb, var(--whitewater) 72%, transparent);
+      --lq-feat-rim: rgba(255, 255, 255, 0.65);
+      --lq-diagram-bg: color-mix(in srgb, var(--limestone) 88%, var(--aqua-pale));
+      --lq-dialog-bg: linear-gradient(145deg, rgba(255,255,255,.72), rgba(246,244,238,.35));
+      --lq-stage-bg: radial-gradient(80% 60% at 20% 10%, var(--aqua-pale), transparent 55%), color-mix(in srgb, var(--limestone) 90%, var(--aqua-light));
+      --lq-png-bg: #f6f4ee;
+      --lq-tile: rgba(10, 74, 82, 0.22);
+      --water-a: #c9eeeb;
+      --water-b: #5fb5b2;
+      --water-c: #9fd8d4;
+      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --r: 28px;
+      --content: min(52rem, calc(100% - 2.5rem));
+      color-scheme: light;
+    }
+    :root[data-theme="dark"] {
+      --lq-text: var(--whitewater);
+      --lq-text-dim: #b4c8cc;
+      --lq-heading: var(--aqua-pale);
+      --lq-heading-2: var(--aqua-light);
+      --lq-heading-3: var(--aqua-light);
+      --lq-tint: rgba(14, 42, 53, 0.58);
+      --lq-tint-deep: rgba(7, 28, 36, 0.36);
+      --lq-rim-hi: rgba(181, 232, 228, 0.55);
+      --lq-rim-lo: rgba(255, 255, 255, 0.12);
+      --lq-shadow: 0 22px 50px rgba(0, 6, 10, 0.55), 0 4px 12px rgba(0, 6, 10, 0.35);
+      --lq-edge: rgba(181, 232, 228, 0.22);
+      --lq-accent: var(--aqua-light);
+      --lq-action: var(--sun-tan);
+      --lq-chip-bg: rgba(110, 147, 156, 0.28);
+      --lq-chip-fg: var(--aqua-pale);
+      --lq-feat-bg: rgba(14, 42, 53, 0.55);
+      --lq-feat-rim: rgba(181, 232, 228, 0.2);
+      --lq-diagram-bg: color-mix(in srgb, var(--deep-tide-raised) 88%, var(--lagoon));
+      --lq-dialog-bg: linear-gradient(145deg, rgba(14,42,53,.82), rgba(7,28,36,.72));
+      --lq-stage-bg: radial-gradient(80% 60% at 20% 10%, rgba(139,217,212,.18), transparent 55%), var(--deep-tide-raised);
+      --lq-png-bg: #0e2a35;
+      --lq-tile: rgba(139, 217, 212, 0.18);
+      --water-a: var(--lagoon);
+      --water-b: var(--lagoon-deep);
+      --water-c: var(--deep-tide);
+      color-scheme: dark;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      min-height: 100vh;
+      color: var(--lq-text);
+      font: 400 clamp(1.05rem, 1rem + 0.2vw, 1.15rem) / 1.55 var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      background: var(--water-c);
+    }
+    .pool {
+      position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+      background:
+        radial-gradient(120% 80% at 10% 0%, var(--water-a), transparent 60%),
+        radial-gradient(100% 70% at 100% 100%, var(--water-b), transparent 60%),
+        var(--water-c);
+    }
+    .pool__tiles {
+      position: absolute; inset: -20% -5%;
+      background-image:
+        linear-gradient(var(--lq-tile) 1.5px, transparent 1.5px),
+        linear-gradient(90deg, var(--lq-tile) 1.5px, transparent 1.5px);
+      background-size: 44px 44px;
+      transform: perspective(900px) rotateX(28deg) translateY(-6%);
+      transform-origin: 50% 0; opacity: 0.55;
+    }
+    .wrap { width: var(--content); margin: 0 auto; padding: 2.5rem 0 4rem; display: grid; gap: 1.25rem; }
+    .lq {
+      position: relative; isolation: isolate; border-radius: var(--r); color: var(--lq-text);
+      background: linear-gradient(145deg, var(--lq-tint), var(--lq-tint-deep));
+      -webkit-backdrop-filter: blur(18px) saturate(1.65);
+      backdrop-filter: blur(18px) saturate(1.65);
+      box-shadow:
+        inset 0 0 0 1px var(--lq-edge),
+        inset 0 1px 1px var(--lq-rim-hi),
+        inset -1px -1px 1px var(--lq-rim-lo),
+        var(--lq-shadow);
+      padding: clamp(1.25rem, 2.5vw, 2rem);
+    }
+    .hero { --r: 36px; padding: clamp(1.75rem, 4vw, 2.75rem); display: grid; gap: 1rem; }
+    .label {
+      font-size: 0.75rem; letter-spacing: 0.14em; text-transform: uppercase;
+      font-weight: 600; color: var(--lq-text-dim);
+    }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 500; line-height: 1.1; text-wrap: balance; }
+    h1 { font-size: clamp(2.4rem, 1.4rem + 3.5vw, 3.75rem); color: var(--lq-heading); }
+    h2 { font-size: clamp(1.65rem, 1.2rem + 1.4vw, 2.25rem); color: var(--lq-heading-2); margin-bottom: 0.75rem; }
+    h3 { font-size: 1.35rem; color: var(--lq-heading-3); margin-bottom: 0.45rem; }
+    p { max-width: 68ch; }
+    .lede { font-size: 1.15rem; color: var(--lq-text); }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; color: var(--lq-text-dim); font-size: 0.9rem; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 0.35rem;
+      padding: 0.35rem 0.8rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      background: var(--lq-chip-bg);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lq-text) 14%, transparent);
+      color: var(--lq-chip-fg);
+    }
+    .grid-2 { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
+    .feat {
+      display: grid; gap: 0.55rem; padding: 1.1rem 1.15rem; border-radius: 22px;
+      background: var(--lq-feat-bg);
+      box-shadow: inset 0 0 0 1px var(--lq-feat-rim), 0 8px 22px rgba(7, 28, 36, 0.06);
+    }
+    .feat .n {
+      width: 1.75rem; height: 1.75rem; border-radius: 50%; display: grid; place-items: center;
+      font-size: 0.8rem; font-weight: 600; color: var(--whitewater);
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.55), transparent 45%), var(--lagoon);
+    }
+    ul.bullets { list-style: none; display: grid; gap: 0.45rem; margin-top: 0.35rem; }
+    ul.bullets li {
+      position: relative; padding-left: 1.15rem; color: var(--lq-text);
+    }
+    ul.bullets li::before {
+      content: ""; position: absolute; left: 0; top: 0.55em;
+      width: 0.4rem; height: 0.4rem; border-radius: 50%;
+      background: var(--aqua-light); box-shadow: 0 0 0 2px color-mix(in srgb, var(--lagoon) 35%, transparent);
+    }
+    .diagram {
+      position: relative; margin-top: 0.85rem; padding: 1rem; padding-top: 2.75rem; border-radius: 20px;
+      background: var(--lq-diagram-bg);
+      overflow-x: auto;
+    }
+    .diagram .mermaid { display: flex; justify-content: center; }
+    .mermaid svg {
+      max-width: 100%; height: auto;
+      shape-rendering: geometricPrecision;
+      text-rendering: geometricPrecision;
+    }
+    .mermaid .nodeLabel,
+    .mermaid .edgeLabel,
+    .mermaid .cluster-label,
+    .mermaid foreignObject div,
+    .mermaid foreignObject span {
+      line-height: 1.3 !important;
+      white-space: normal !important;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+      text-align: center;
+      max-width: 100%;
+    }
+    .dg-canvas .mermaid .nodeLabel,
+    .dg-canvas foreignObject div,
+    .dg-canvas foreignObject span {
+      line-height: 1.3 !important;
+      white-space: normal !important;
+      overflow-wrap: break-word;
+      word-wrap: break-word;
+    }
+    .dg-canvas svg {
+      shape-rendering: geometricPrecision;
+      text-rendering: geometricPrecision;
+      image-rendering: -webkit-optimize-contrast;
+    }
+    .diagram__tools {
+      position: absolute; top: 0.65rem; right: 0.65rem; z-index: 2;
+      display: flex; gap: 0.4rem;
+    }
+    .diagram__btn {
+      appearance: none; border: 0; cursor: pointer;
+      min-height: 2.25rem; padding: 0 0.85rem; border-radius: 999px;
+      font: 600 0.8rem/1 var(--font-body); color: var(--whitewater);
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.4), transparent 45%), var(--lagoon);
+      box-shadow: 0 6px 16px color-mix(in srgb, var(--lagoon) 35%, transparent);
+      transition: transform 0.3s var(--spring);
+    }
+    .diagram__btn:hover { transform: scale(1.04); }
+    .diagram__btn:focus-visible { outline: 2px solid var(--lagoon); outline-offset: 2px; }
+    .dg-dialog {
+      border: 0; padding: 0; box-sizing: border-box;
+      width: calc(100vw - 0.75rem); height: calc(100vh - 0.75rem);
+      width: calc(100dvw - 0.75rem); height: calc(100dvh - 0.75rem);
+      max-width: 100vw; max-height: 100vh;
+      max-width: 100dvw; max-height: 100dvh;
+      min-width: min(100vw - 0.75rem, 20rem);
+      min-height: min(100vh - 0.75rem, 14rem);
+      border-radius: clamp(12px, 1.2vw, 24px);
+      overflow: hidden;
+      background: var(--lq-dialog-bg);
+      -webkit-backdrop-filter: blur(22px) saturate(1.7);
+      backdrop-filter: blur(22px) saturate(1.7);
+      box-shadow: inset 0 0 0 1px var(--lq-edge), var(--lq-shadow);
+      color: var(--lq-text);
+    }
+    .dg-dialog::backdrop {
+      background: color-mix(in srgb, var(--deep-tide) 55%, transparent);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+    :root[data-theme="dark"] .dg-dialog::backdrop {
+      background: rgba(0, 6, 10, 0.72);
+    }
+    .dg-dialog[open] {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      position: fixed;
+      margin: 0;
+      inset: auto;
+    }
+    .dg-dialog.is-moving {
+      box-shadow: inset 0 0 0 1px var(--lq-edge), 0 28px 64px rgba(0, 6, 10, 0.35);
+    }
+    .dg-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: clamp(0.4rem, 1vw, 0.75rem);
+      padding: clamp(0.55rem, 1.2vh, 1rem) clamp(0.7rem, 1.5vw, 1.2rem);
+      background: var(--lq-tint);
+      border-bottom: 1px solid var(--lq-edge);
+      color: var(--lq-text);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .dg-dialog.is-moving .dg-bar { cursor: grabbing; }
+    .dg-bar__actions, .dg-bar__actions * { cursor: pointer; user-select: none; }
+    .dg-bar__title {
+      flex: 1 1 10rem; min-width: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 1.8vw, 1.5rem);
+      line-height: 1.2;
+      color: var(--lq-heading-2);
+    }
+    .dg-bar__actions {
+      display: flex; flex-wrap: wrap; gap: clamp(0.3rem, 0.8vw, 0.5rem);
+      justify-content: flex-end;
+    }
+    .dg-bar__actions button {
+      appearance: none; border: 0; cursor: pointer;
+      min-height: clamp(2rem, 4.2vh, 2.6rem);
+      padding: 0 clamp(0.65rem, 1.2vw, 1rem);
+      border-radius: 999px;
+      font: 600 clamp(0.72rem, 1.05vw, 0.9rem)/1 var(--font-body);
+      color: var(--lq-chip-fg);
+      background: var(--lq-chip-bg);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lq-text) 14%, transparent);
+    }
+    .dg-bar__actions button.primary {
+      color: var(--whitewater);
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.4), transparent 45%), var(--lagoon);
+    }
+    :root[data-theme="dark"] .dg-bar__actions button.primary {
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.28), transparent 45%), var(--pool-teal);
+    }
+    .dg-bar__actions button.danger {
+      color: var(--whitewater);
+      background: var(--lq-action);
+    }
+    .dg-stage {
+      position: relative; min-height: 0; overflow: hidden; cursor: grab;
+      background: var(--lq-stage-bg);
+      touch-action: none;
+    }
+    .dg-stage.is-dragging { cursor: grabbing; }
+    .dg-stage.is-fs {
+      position: fixed; inset: 0; z-index: 40; border-radius: 0;
+      width: 100vw; height: 100vh;
+      width: 100dvw; height: 100dvh;
+    }
+    .dg-canvas {
+      position: absolute; left: 50%; top: 50%;
+      transform: translate(-50%, -50%) scale(1);
+      transform-origin: center center; will-change: transform;
+      display: grid; place-items: center;
+      padding: clamp(0.75rem, 2vw, 2rem);
+    }
+    .dg-canvas svg { max-width: none; height: auto; display: block; background: transparent; }
+    .dg-hint {
+      position: absolute; left: clamp(0.65rem, 1.5vw, 1.1rem); bottom: clamp(0.65rem, 1.5vw, 1.1rem); z-index: 1;
+      padding: 0.35rem 0.75rem; border-radius: 999px;
+      font-size: clamp(0.68rem, 1vw, 0.8rem); font-weight: 600;
+      color: var(--lq-text-dim);
+      background: var(--lq-chip-bg);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--lq-text) 12%, transparent);
+      pointer-events: none;
+    }
+    .dg-resize {
+      position: absolute; z-index: 6; touch-action: none;
+      background: transparent;
+    }
+    .dg-resize--e {
+      top: 0; right: 0; width: 0.7rem; height: 100%;
+      cursor: ew-resize;
+    }
+    .dg-resize--s {
+      left: 0; bottom: 0; width: 100%; height: 0.7rem;
+      cursor: ns-resize;
+    }
+    .dg-resize--se {
+      right: 0; bottom: 0; width: 1.35rem; height: 1.35rem;
+      cursor: nwse-resize;
+      background:
+        linear-gradient(135deg, transparent 42%, color-mix(in srgb, var(--lq-accent) 55%, transparent) 42% 52%, transparent 52% 62%, color-mix(in srgb, var(--lq-accent) 70%, transparent) 62% 72%, transparent 72%);
+      border-bottom-right-radius: inherit;
+    }
+    .dg-resize:focus-visible { outline: 2px solid var(--lq-accent); outline-offset: -2px; }
+    .value-row {
+      display: grid; grid-template-columns: minmax(8rem, 12rem) 1fr; gap: 0.65rem 1rem;
+      padding: 0.75rem 0; border-bottom: 1px solid color-mix(in srgb, var(--lagoon) 14%, transparent);
+    }
+    .value-row:last-child { border-bottom: 0; }
+    .value-row strong { color: var(--lq-heading-2); font-weight: 600; font-size: 0.95rem; }
+    .value-row span { color: var(--lq-text); font-size: 0.95rem; }
+    .not { color: var(--lq-text-dim); }
+    footer.lq { --r: 24px; text-align: center; color: var(--lq-text-dim); font-size: 0.85rem; }
+    .toolbar {
+      position: fixed; top: 1rem; right: 1rem; z-index: 5;
+      display: flex; gap: 0.45rem; align-items: center;
+    }
+    .toolbar a, .toolbar button {
+      appearance: none; border: 0; cursor: pointer; text-decoration: none;
+      padding: 0.45rem 0.9rem; border-radius: 999px; font-weight: 600; font-size: 0.85rem;
+      font-family: var(--font-body); color: var(--whitewater);
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.4), transparent 45%), var(--lq-action);
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--sun-sienna) 35%, transparent);
+    }
+    .toolbar button.theme-toggle {
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.4), transparent 45%), var(--lagoon);
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--lagoon) 35%, transparent);
+      min-width: 6.5rem;
+    }
+    :root[data-theme="dark"] .toolbar button.theme-toggle {
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.35), transparent 45%), var(--pool-teal);
+    }
+    .toolbar button.pdf-download {
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.4), transparent 45%), var(--lagoon-deep);
+      box-shadow: 0 8px 20px color-mix(in srgb, var(--lagoon-deep) 35%, transparent);
+    }
+    :root[data-theme="dark"] .toolbar button.pdf-download {
+      background: radial-gradient(circle at 30% 25%, rgba(255,255,255,.28), transparent 45%), var(--lagoon);
+    }
+    @media (max-width: 640px) {
+      .value-row { grid-template-columns: 1fr; gap: 0.2rem; }
+      .toolbar { top: auto; bottom: 1rem; right: 1rem; }
+    }
+    @media print {
+      .pool, .toolbar, .diagram__tools, .dg-dialog { display: none !important; }
+      html, body {
+        background: var(--lq-png-bg) !important;
+        color: var(--lq-text) !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .wrap { max-width: 100%; padding: 0; }
+      .lq {
+        box-shadow: none !important;
+        background: var(--lq-tint) !important;
+        border: 1px solid var(--lq-edge) !important;
+        break-inside: avoid;
+        color: var(--lq-text) !important;
+      }
+      .diagram { background: var(--lq-diagram-bg) !important; overflow: visible; }
+      .mermaid svg { max-width: 100% !important; break-inside: avoid; }
+      h1, h2, h3 { color: var(--lq-heading) !important; }
+      a { color: inherit; text-decoration: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="pool" aria-hidden="true"><div class="pool__tiles"></div></div>
+  <nav class="toolbar" aria-label="Управление страницей">
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Тёмная</button>
+    <button type="button" class="pdf-download" id="pdf-download">PDF</button>
+    <a href="sunpool-backoffice-automation-brief.en.html">EN</a>
+  </nav>
+
+  <main class="wrap">
+    <header class="lq hero">
+      <p class="label">Краткое описание для клиента · Конфиденциально</p>
+      <h1>Автоматизация бэк-офиса строительства</h1>
+      <p class="lede">Безопасный ИИ-слой для Sunpool Technologies: находить, создавать, контролировать и передавать <strong>проектные артефакты</strong> и <strong>пакеты соответствия</strong> — с чатом и голосом — без доступа посетителей к внутренним инструментам.</p>
+      <div class="meta">
+        <span class="chip">sunpool.tokenizin.com</span>
+        <span class="chip">Glass + агенты сотрудников</span>
+        <span class="chip">Внутренние операции</span>
+      </div>
+    </header>
+
+    <section class="lq">
+      <h2>Как устроена система</h2>
+      <p>Чат посетителя остаётся безопасным и опирается на знания. Агенты сотрудников открывают SME, ПТО, чертежи, CAD и структурированную оркестрацию задач — в рамках организации.</p>
+      <div class="diagram">
+        <pre class="mermaid">
+flowchart TB
+  subgraph visitors [Посетители]
+    Chat[Glass чат<br/>и голос]
+  end
+  subgraph staff [Бэк-офис сотрудников]
+    SME[SME инженерия<br/>и строительство]
+    PTO[ПТО<br/>документооборот]
+    Draw[Ассистент<br/>чертежей]
+    Comp[Пакеты<br/>compliance]
+    NW[Диспетчеризация<br/>NomadWorks]
+  end
+  subgraph platform [Платформа Sunpool]
+    KB[Поиск по<br/>знаниям]
+    FS[Курируемые<br/>файловые пакеты]
+    DB[Роли и версии<br/>по организации]
+    Comfy[Локальный<br/>ComfyUI]
+  end
+  Chat --> KB
+  SME --> KB
+  SME --> FS
+  PTO --> FS
+  PTO --> DB
+  Comp --> FS
+  Draw --> Comfy
+  Draw --> FS
+  NW --> DB
+  Chat -.->|нет доступа| Comfy
+        </pre>
+      </div>
+    </section>
+
+    <section class="lq">
+      <h2>Что внедряем</h2>
+      <div class="grid-2">
+        <article class="feat">
+          <span class="n">1</span>
+          <h3>Чат и голос Glass</h3>
+          <ul class="bullets">
+            <li>Безопасные для посетителя консультации</li>
+            <li>Ответы из курируемой базы знаний</li>
+            <li>Посетители не получают Comfy, CAD и диспетчеризацию задач</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <span class="n">2</span>
+          <h3>SME и помощник ПТО</h3>
+          <ul class="bullets">
+            <li>Инженерный и строительный SME-справочник</li>
+            <li>Роль ПТО: реестры, черновики, надзор за артефактами</li>
+            <li>Логика производственно-технического отдела</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <span class="n">3</span>
+          <h3>Оркестрация compliance</h3>
+          <ul class="bullets">
+            <li>Создание и версионирование пакетов регламентов</li>
+            <li>Уровни: посетитель · сотрудники · compliance</li>
+            <li>Публикация только после проверки</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <span class="n">4</span>
+          <h3>Ассистент чертежей</h3>
+          <ul class="bullets">
+            <li>Графические листы и разбор чертежей</li>
+            <li>Генерация через локальный ComfyUI</li>
+            <li>Импорт/экспорт DXF / IFC; DWG при наличии конвертера</li>
+            <li>Сборка из изображения, PDF или Markdown + Mermaid</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <span class="n">5</span>
+          <h3>NomadWorks из чата</h3>
+          <ul class="bullets">
+            <li>Сотрудник превращает запрос в структурированную задачу</li>
+            <li>Тот же синтаксис шаблона, что у product manager CodeNomad</li>
+            <li>Надзор за документами и многошаговая генерация</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <span class="n">6</span>
+          <h3>Безопасная тенантность</h3>
+          <ul class="bullets">
+            <li>Роли, версии и задания в рамках организации</li>
+            <li>Быстрые пакеты + подписанные медиа-ассеты</li>
+            <li>Без «голого» монтирования объектного хранилища</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="lq">
+      <h2>Сценарии использования</h2>
+
+      <h3 style="margin-top:1.1rem">Сценарий ПТО</h3>
+      <div class="diagram">
+        <pre class="mermaid">
+flowchart LR
+  A1[Запрос<br/>в чате] --> A2[Найти реестр<br/>или пакет]
+  A2 --> A3[Черновик письма<br/>с цитатами]
+  A3 --> A4[Approve или<br/>reject артефакта]
+        </pre>
+      </div>
+
+      <h3 style="margin-top:1.35rem">Сценарий чертежей</h3>
+      <div class="diagram">
+        <pre class="mermaid">
+flowchart LR
+  B1[Загрузка PDF<br/>или изображения] --> B2[Разбор<br/>чертежа]
+  B2 --> B3[Лист<br/>или IR]
+  B3 --> B4[Экспорт DXF<br/>или IFC]
+        </pre>
+      </div>
+
+      <h3 style="margin-top:1.35rem">Сценарий compliance</h3>
+      <div class="diagram">
+        <pre class="mermaid">
+flowchart LR
+  C1[Нужен пакет<br/>методов] --> C2[Создать<br/>пакет]
+  C2 --> C3[Шлюз<br/>проверки]
+  C3 --> C4[Promote для сотрудников<br/>или посетителя]
+        </pre>
+      </div>
+
+      <h3 style="margin-top:1.35rem">Сценарий оркестрации</h3>
+      <div class="diagram">
+        <pre class="mermaid">
+flowchart LR
+  D1[Сложный<br/>запрос] --> D2[Черновик задачи<br/>NomadWorks]
+  D2 --> D3[Диспетчеризация<br/>PMA]
+  D3 --> D4[Статус в<br/>том же чате]
+        </pre>
+      </div>
+
+      <div class="grid-2" style="margin-top:1rem">
+        <article class="feat">
+          <h3>День ПТО</h3>
+          <ul class="bullets">
+            <li>Поиск документов без рытья папок</li>
+            <li>Черновики технических писем с источниками</li>
+            <li>Approve / reject сгенерированных чертежей</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <h3>День чертежей / CAD</h3>
+          <ul class="bullets">
+            <li>Пояснить содержимое загруженного листа</li>
+            <li>Собрать структурированный лист или IR</li>
+            <li>Передать DXF/IFC в контур AutoCAD / Revit</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <h3>День compliance</h3>
+          <ul class="bullets">
+            <li>Собрать пакет методов с историей версий</li>
+            <li>Для посетителя — только процессный уровень</li>
+            <li>Рабочая детализация остаётся за шлюзом</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <h3>День оркестрации</h3>
+          <ul class="bullets">
+            <li>Чат создаёт аудируемый файл задачи</li>
+            <li>Многошаговая генерация под контролем workflow</li>
+            <li>Статус возвращается в тот же диалог</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="lq">
+      <h2>Путь артефакта: от входа до передачи</h2>
+      <div class="diagram">
+        <pre class="mermaid">
+flowchart LR
+  In[Image / PDF / MD<br/>Mermaid / DXF / IFC] --> IR[Drawing IR]
+  IR --> Sheet[Графика листа<br/>Comfy]
+  IR --> CAD[Экспорт<br/>DXF / IFC]
+  IR --> Pack[Версия Studio<br/>document]
+  Pack --> Review[Проверка<br/>ПТО]
+  Review -->|promote| Asset[Подписанный<br/>медиа-ассет]
+  Review -->|reject| Queue[Очередь<br/>надзора]
+        </pre>
+      </div>
+    </section>
+
+    <section class="lq">
+      <h2>Российский рынок — архитектура развёртывания</h2>
+      <p>Базовая позиция для Sunpool Technologies: <strong>данные и инференс остаются на локальном оборудовании</strong> (студийный GPU / Mac Studio / стек Kiri). Опциональный <strong>гибрид</strong> подключает облачные API в <strong>российской юрисдикции / одобренных провайдерах</strong> только там, где это допускает политика — никогда как источник истины для проектных пакетов.</p>
+      <div class="diagram">
+        <pre class="mermaid">
+flowchart TB
+  subgraph edge [Устройства пользователей]
+    Browser[Glass чат и голос<br/>в браузере]
+  end
+  subgraph local [Локальное оборудование предпочтительно]
+    Web[приложение<br/>sunpool-web]
+    Ollama[Ollama локальные LLM<br/>и bge-m3]
+    PG[Postgres pgvector<br/>знания]
+    MCP[sunpool-agent MCP<br/>и пакеты mcpfs]
+    Comfy[ComfyUI графический<br/>ассистент]
+    Voice[прокси<br/>STT и TTS]
+  end
+  subgraph hybrid [Опциональный гибрид РФ]
+    RUAPI[Одобренные LLM API<br/>в регионе РФ]
+    RUObj[Объектное хранилище<br/>в регионе РФ при необходимости]
+  end
+  Browser --> Web
+  Web --> Ollama
+  Web --> PG
+  Web --> MCP
+  Web --> Voice
+  MCP --> Comfy
+  Web -.->|опциональный overflow| RUAPI
+  Web -.->|опциональная резидентность медиа| RUObj
+        </pre>
+      </div>
+
+      <h3 style="margin-top:1.25rem">Пошаговый стек</h3>
+      <div class="grid-2" style="margin-top:0.75rem">
+        <article class="feat">
+          <span class="n">1</span>
+          <h3>Встроенные знания</h3>
+          <ul class="bullets">
+            <li>Курируемый корпус RU/EN → чанки → эмбеддинги локальным <strong>bge-m3</strong></li>
+            <li>Векторы в <strong>Postgres + pgvector</strong> на локальном/Kiri диске</li>
+            <li>Аудитории посетитель / сотрудники; шлюз публикации</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <span class="n">2</span>
+          <h3>mcpfs и MCP-инструменты</h3>
+          <ul class="bullets">
+            <li><strong>mcpfs</strong> проецирует курируемые пакеты в быстрое локальное дерево</li>
+            <li><strong>sunpool-agent MCP</strong>: kb_search, пакеты, CAD, задания Comfy, задачи NomadWorks</li>
+            <li>Прочие MCP только из allowlist; без «голого» MinIO/S3</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <span class="n">3</span>
+          <h3>Оркестратор рассуждающего чата</h3>
+          <ul class="bullets">
+            <li>Локальная Ollama-модель (напр. <strong>qwen4:35b-a3b</strong> / Modelfile sunpool-pto)</li>
+            <li>Сначала поиск по знаниям, затем опциональное обогащение MCP</li>
+            <li>Сотрудники могут создавать задачи NomadWorks для надзора и генераторов</li>
+            <li>Гибрид: overflow на LLM API в регионе РФ при перегрузке локали</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <span class="n">4</span>
+          <h3>Оркестратор графического ассистента</h3>
+          <ul class="bullets">
+            <li>Чат/голос запускает разбор чертежей и генерацию листов</li>
+            <li>Задания на <strong>локальном ComfyUI</strong>; манифесты в mcpfs</li>
+            <li>ПТО approve/reject до долговременной публикации медиа</li>
+            <li>Гибрид: облачный GPU в РФ только при нехватке локальной мощности</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <span class="n">5</span>
+          <h3>Голосовой контур</h3>
+          <ul class="bullets">
+            <li>Браузер → same-origin прокси STT/TTS (ключи на сервере)</li>
+            <li>Предпочтителен локальный speech-стек; API РФ — опциональный гибрид</li>
+            <li>Голос не блокируется на Comfy/CAD; оркестрация асинхронна</li>
+          </ul>
+        </article>
+        <article class="feat">
+          <span class="n">6</span>
+          <h3>Варианты хостинга</h3>
+          <ul class="bullets">
+            <li><strong>Local-first:</strong> приложение + Ollama + pgvector + mcpfs + Comfy на студийном железе</li>
+            <li><strong>Гибрид:</strong> тот же локальный SoR; провайдеры РФ для overflow LLM/речи/GPU</li>
+            <li>Пакеты проектов и IR остаются в тенантности организации</li>
+          </ul>
+        </article>
+      </div>
+
+      <h3 style="margin-top:1.25rem">Локально vs гибрид (гид по решению)</h3>
+      <div class="value-row"><strong>Local-first</strong><span>Максимум резидентности и контроля; лучший вариант для пакетов ПТО, CAD IR и черновиков compliance</span></div>
+      <div class="value-row"><strong>Гибридный overflow</strong><span>Одобренные LLM / речь / GPU в регионе РФ при занятости локали — результат после проверки всё равно в локальных пакетах</span></div>
+      <div class="value-row"><strong>Не по умолчанию</strong><span>Отправка полных корпусов проектов в неодобренные зарубежные регионы; монтирование сырого object storage как MCP</span></div>
+    </section>
+
+    <section class="lq">
+      <h2>Ценность для строительного бэк-офиса</h2>
+      <div class="value-row"><strong>Быстрее ПТО</strong><span>Реестры, черновики и пакеты в одном агентном контуре</span></div>
+      <div class="value-row"><strong>Меньше потерь</strong><span>Версии, манифесты заданий, надзор promote / reject</span></div>
+      <div class="value-row"><strong>Дисциплина compliance</strong><span>Раздельные уровни доступа и шлюз публикации</span></div>
+      <div class="value-row"><strong>Передача в CAD / BIM</strong><span>Пути DXF / IFC без замены AutoCAD или Revit как SoR</span></div>
+      <div class="value-row"><strong>Управляемая автоматизация</strong><span>Структурированные задачи из чата — с аудитом</span></div>
+      <div class="value-row"><strong>Ниже риск</strong><span>Доступ по ролям; посетители не запускают GPU и внутреннюю оркестрацию</span></div>
+      <div class="value-row"><strong>Единый контур знаний</strong><span>Один поиск для чата; штатные пакеты для глубины</span></div>
+    </section>
+
+    <section class="lq">
+      <h2>Вне объёма (границы)</h2>
+      <ul class="bullets not">
+        <li>Не полная замена Revit / AutoCAD</li>
+        <li>Не автоматические печати ГИП и юридическая сертификация</li>
+        <li>Не бесконтрольный публичный доступ к внутренней инженерии</li>
+      </ul>
+    </section>
+
+    <section class="lq">
+      <h2>Итог для Sunpool Technologies</h2>
+      <p><strong>Ассистированная автоматизация строительства</strong> внутри контролируемого контура: артефакты проектов и оркестрация соответствия остаются у Sunpool, а агенты ускоряют работу ПТО и SME при стандарте студии — курируемая правда, проверенная публикация, измеримый надзор.</p>
+    </section>
+
+    <footer class="lq">SUN&amp;POOL · Краткое описание для клиента · Русский</footer>
+  </main>
+
+  <dialog class="dg-dialog" id="diagram-dialog" aria-labelledby="dg-title">
+    <div class="dg-bar">
+      <div class="dg-bar__title" id="dg-title">Диаграмма</div>
+      <div class="dg-bar__actions">
+        <button type="button" data-dg="zoom-out" aria-label="Уменьшить">−</button>
+        <button type="button" data-dg="zoom-in" aria-label="Увеличить">+</button>
+        <button type="button" data-dg="reset" aria-label="Сбросить вид">Сброс</button>
+        <button type="button" class="primary" data-dg="fullscreen" aria-label="Полный экран">Полный экран</button>
+        <button type="button" class="primary" data-dg="download-svg" aria-label="Скачать SVG">SVG</button>
+        <button type="button" class="primary" data-dg="download-png" aria-label="Скачать PNG">PNG</button>
+        <button type="button" class="danger" data-dg="close" aria-label="Закрыть">Закрыть</button>
+      </div>
+    </div>
+    <div class="dg-stage" id="dg-stage">
+      <div class="dg-canvas" id="dg-canvas"></div>
+      <div class="dg-hint">Перетащите заголовок для перемещения · панорама · колесо для масштаба · края для размера</div>
+    </div>
+    <div class="dg-resize dg-resize--e" data-dg-resize="e" role="separator" aria-orientation="vertical" aria-label="Изменить ширину диалога" tabindex="0"></div>
+    <div class="dg-resize dg-resize--s" data-dg-resize="s" role="separator" aria-orientation="horizontal" aria-label="Изменить высоту диалога" tabindex="0"></div>
+    <div class="dg-resize dg-resize--se" data-dg-resize="se" role="separator" aria-label="Изменить размер диалога" tabindex="0"></div>
+  </dialog>
+
+  <script>
+    (function () {
+      const THEME_KEY = "sp-brief-theme";
+      const toggle = document.getElementById("theme-toggle");
+      const pdfBtn = document.getElementById("pdf-download");
+      const labels = { light: "Тёмная", dark: "Светлая" };
+
+      function currentTheme() {
+        return document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      }
+      window.__spCurrentTheme = currentTheme;
+
+      function syncToggle() {
+        const theme = currentTheme();
+        if (!toggle) return;
+        toggle.textContent = labels[theme];
+        toggle.setAttribute("aria-pressed", theme === "dark" ? "true" : "false");
+        toggle.setAttribute("aria-label", theme === "dark" ? "Переключить на светлую тему" : "Переключить на тёмную тему");
+      }
+
+      function setTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
+        syncToggle();
+      }
+
+      syncToggle();
+      if (toggle) {
+        toggle.addEventListener("click", function () {
+          setTheme(currentTheme() === "dark" ? "light" : "dark");
+          location.reload();
+        });
+      }
+      if (pdfBtn) {
+        pdfBtn.setAttribute("aria-label", "Скачать этот бриф в PDF");
+        pdfBtn.addEventListener("click", function () {
+          window.print();
+        });
+      }
+
+      const dark = currentTheme() === "dark";
+      document.querySelectorAll("pre.mermaid").forEach(function (el) {
+        const def = (el.getAttribute("data-definition") || el.textContent || "").trim();
+        if (def) {
+          el.setAttribute("data-definition", def);
+          const box = el.closest(".diagram");
+          if (box) box.setAttribute("data-definition", def);
+        }
+      });
+      window.__spMermaidThemeVars = Object.assign({
+        fontFamily: "Manrope, system-ui, sans-serif",
+        fontSize: "15px"
+      }, dark ? {
+        primaryColor: "#0a4a52",
+        primaryTextColor: "#f6f4ee",
+        primaryBorderColor: "#8bd9d4",
+        lineColor: "#b5e8e4",
+        secondaryColor: "#0e2a35",
+        tertiaryColor: "#071c24"
+      } : {
+        primaryColor: "#b5e8e4",
+        primaryTextColor: "#071c24",
+        primaryBorderColor: "#0f6670",
+        lineColor: "#0a4a52",
+        secondaryColor: "#f6f4ee",
+        tertiaryColor: "#e8e5dc"
+      });
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: "base",
+        securityLevel: "loose",
+        htmlLabels: true,
+        flowchart: {
+          useMaxWidth: true,
+          htmlLabels: true,
+          curve: "basis",
+          padding: 14,
+          nodeSpacing: 36,
+          rankSpacing: 48,
+          wrappingWidth: 140
+        },
+        themeVariables: Object.assign({}, window.__spMermaidThemeVars)
+      });
+    })();
+
+    (function () {
+      const L = {
+        enlarge: "Увеличить",
+        title: "Диаграмма",
+        fullscreen: "Полный экран",
+        exitFs: "Выйти из полного экрана",
+        file: "sunpool-diagram"
+      };
+      const HIRES_MIN_W = 3600;
+
+      const dialog = document.getElementById("diagram-dialog");
+      const stage = document.getElementById("dg-stage");
+      const canvas = document.getElementById("dg-canvas");
+      const titleEl = document.getElementById("dg-title");
+      const fsBtn = dialog.querySelector('[data-dg="fullscreen"]');
+
+      let scale = 1, tx = 0, ty = 0;
+      let dragging = false, px = 0, py = 0;
+      let sourceSvg = null;
+      let exportDefinition = "";
+      let fileBase = L.file;
+      let fitRaf = 0;
+      let resizing = null;
+      let moving = null;
+      const bar = dialog.querySelector(".dg-bar");
+
+      function applyTransform() {
+        canvas.style.transform = "translate(calc(-50% + " + tx + "px), calc(-50% + " + ty + "px)) scale(" + scale + ")";
+      }
+
+      function viewportBox() {
+        const w = window.visualViewport ? window.visualViewport.width : window.innerWidth;
+        const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+        return { w: Math.max(280, w), h: Math.max(220, h) };
+      }
+
+      function dialogMetrics() {
+        const rect = dialog.getBoundingClientRect();
+        const w = rect.width || parseFloat(dialog.style.width) || 0;
+        const h = rect.height || parseFloat(dialog.style.height) || 0;
+        return { w: w, h: h, left: rect.left, top: rect.top };
+      }
+
+      function setDialogPos(left, top) {
+        const vp = viewportBox();
+        const m = dialogMetrics();
+        const minVisible = 72;
+        const maxL = Math.max(0, vp.w - minVisible);
+        const maxT = Math.max(0, vp.h - minVisible);
+        const minL = Math.min(0, vp.w - m.w);
+        const minT = 0;
+        const l = Math.min(Math.max(left, minL), maxL);
+        const t = Math.min(Math.max(top, minT), maxT);
+        dialog.style.margin = "0";
+        dialog.style.left = l + "px";
+        dialog.style.top = t + "px";
+        dialog.style.right = "auto";
+        dialog.style.bottom = "auto";
+      }
+
+      function setDialogSize(width, height) {
+        const vp = viewportBox();
+        const margin = 8;
+        const maxW = Math.max(280, vp.w - margin);
+        const maxH = Math.max(220, vp.h - margin);
+        const minW = Math.min(320, maxW);
+        const minH = Math.min(240, maxH);
+        const w = Math.min(Math.max(width, minW), maxW);
+        const h = Math.min(Math.max(height, minH), maxH);
+        dialog.style.width = w + "px";
+        dialog.style.height = h + "px";
+        dialog.style.maxWidth = maxW + "px";
+        dialog.style.maxHeight = maxH + "px";
+        // Keep the window on-screen after size changes
+        const m = dialogMetrics();
+        if (dialog.style.left || dialog.style.top) setDialogPos(m.left, m.top);
+      }
+
+      function expandDialogToScreen() {
+        const vp = viewportBox();
+        setDialogSize(vp.w - 8, vp.h - 8);
+        setDialogPos(4, 4);
+      }
+
+      function scheduleFit() {
+        if (fitRaf) cancelAnimationFrame(fitRaf);
+        fitRaf = requestAnimationFrame(function () {
+          fitRaf = 0;
+          fitToStage();
+        });
+      }
+
+      function prepareSvg(svg) {
+        const vb = (svg.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number);
+        let w = Number(svg.getAttribute("width")) || (vb.length === 4 ? vb[2] : 0) || 800;
+        let h = Number(svg.getAttribute("height")) || (vb.length === 4 ? vb[3] : 0) || 600;
+        if (!svg.getAttribute("viewBox") && w && h) svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+        // Keep intrinsic aspect; upscale only enough for sharp export while preserving proportions
+        const factor = Math.max(1, Math.min(HIRES_MIN_W / w, 2.5));
+        const outW = Math.round(w * factor);
+        const outH = Math.round(h * factor);
+        svg.setAttribute("width", String(outW));
+        svg.setAttribute("height", String(outH));
+        svg.removeAttribute("style");
+        svg.style.width = outW + "px";
+        svg.style.height = outH + "px";
+        svg.style.maxWidth = "none";
+        svg.style.maxHeight = "none";
+        return svg;
+      }
+
+      function fitToStage() {
+        if (!sourceSvg) return;
+        tx = 0;
+        ty = 0;
+        canvas.style.transform = "translate(-50%, -50%) scale(1)";
+        const sw = Math.max(stage.clientWidth || 0, 320);
+        const sh = Math.max(stage.clientHeight || 0, 240);
+        const rect = sourceSvg.getBoundingClientRect();
+        const bw = rect.width || Number(sourceSvg.getAttribute("width")) || 800;
+        const bh = rect.height || Number(sourceSvg.getAttribute("height")) || 600;
+        const pad = 0.9;
+        const fitW = (sw * pad) / bw;
+        const fitH = (sh * pad) / bh;
+        scale = Math.min(fitW, fitH);
+        if (!isFinite(scale) || scale <= 0) scale = 1;
+        scale = Math.min(Math.max(scale, 0.15), 4);
+        applyTransform();
+      }
+
+      function resetView() {
+        fitToStage();
+      }
+
+      async function openWith(svg, title, definition) {
+        titleEl.textContent = title || L.title;
+        fileBase = (title || L.file).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || L.file;
+        exportDefinition = definition || "";
+        expandDialogToScreen();
+        canvas.innerHTML = "<p class=\"dg-hint\" style=\"position:static\">Рендер диаграммы в высоком разрешении…</p>";
+        if (typeof dialog.showModal === "function") dialog.showModal();
+        else dialog.setAttribute("open", "");
+
+        let next = null;
+        if (definition && window.mermaid && typeof mermaid.render === "function") {
+          try {
+            if (document.fonts && document.fonts.ready) await document.fonts.ready;
+            const baseVars = window.__spMermaidThemeVars || { fontFamily: "Manrope, system-ui, sans-serif", fontSize: "15px" };
+            mermaid.initialize({
+              startOnLoad: false,
+              theme: "base",
+              securityLevel: "loose",
+              htmlLabels: true,
+              flowchart: {
+                useMaxWidth: false,
+                htmlLabels: true,
+                curve: "basis",
+                padding: 18,
+                nodeSpacing: 42,
+                rankSpacing: 56,
+                wrappingWidth: 160
+              },
+              themeVariables: Object.assign({}, baseVars, { fontSize: "16px" })
+            });
+            const id = "dg-hires-" + Date.now();
+            const result = await mermaid.render(id, definition);
+            const wrap = document.createElement("div");
+            wrap.innerHTML = result.svg;
+            next = wrap.querySelector("svg");
+            const junk = document.getElementById(id);
+            if (junk && junk.parentNode) junk.parentNode.removeChild(junk);
+          } catch (err) {
+            next = null;
+          }
+        }
+        if (!next) next = svg.cloneNode(true);
+        sourceSvg = prepareSvg(next);
+        canvas.replaceChildren(sourceSvg);
+        requestAnimationFrame(function () {
+          requestAnimationFrame(fitToStage);
+        });
+      }
+
+      function closeDialog() {
+        if (document.fullscreenElement) document.exitFullscreen().catch(function () {});
+        stage.classList.remove("is-fs");
+        fsBtn.textContent = L.fullscreen;
+        if (typeof dialog.close === "function") dialog.close();
+        else dialog.removeAttribute("open");
+        canvas.replaceChildren();
+        sourceSvg = null;
+        exportDefinition = "";
+        resizing = null;
+        moving = null;
+        dialog.classList.remove("is-moving");
+        dialog.style.left = "";
+        dialog.style.top = "";
+        dialog.style.right = "";
+        dialog.style.bottom = "";
+        dialog.style.margin = "";
+      }
+
+      function beginMove(e) {
+        if (e.button !== 0) return;
+        if (e.target.closest("button, a, input, textarea, select, [data-dg-resize]")) return;
+        e.preventDefault();
+        const rect = dialog.getBoundingClientRect();
+        // Lock current on-screen position before dragging (dialog may have been margin-centered)
+        setDialogPos(rect.left, rect.top);
+        moving = {
+          startX: e.clientX,
+          startY: e.clientY,
+          left: rect.left,
+          top: rect.top
+        };
+        dialog.classList.add("is-moving");
+        document.body.style.userSelect = "none";
+        try { bar.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+
+      function onMovePointer(e) {
+        if (!moving) return;
+        const dx = e.clientX - moving.startX;
+        const dy = e.clientY - moving.startY;
+        setDialogPos(moving.left + dx, moving.top + dy);
+      }
+
+      function endMove(e) {
+        if (!moving) return;
+        moving = null;
+        dialog.classList.remove("is-moving");
+        document.body.style.userSelect = "";
+        try { bar.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+
+      if (bar) {
+        bar.addEventListener("pointerdown", beginMove);
+        bar.addEventListener("pointermove", onMovePointer);
+        bar.addEventListener("pointerup", endMove);
+        bar.addEventListener("pointercancel", endMove);
+        bar.addEventListener("dblclick", function (e) {
+          if (e.target.closest("button, a")) return;
+          expandDialogToScreen();
+          scheduleFit();
+        });
+      }
+
+      function beginResize(mode, e) {
+        if (!mode) return;
+        e.preventDefault();
+        e.stopPropagation();
+        const rect = dialog.getBoundingClientRect();
+        resizing = {
+          mode: mode,
+          startX: e.clientX,
+          startY: e.clientY,
+          startW: rect.width,
+          startH: rect.height
+        };
+        document.body.style.userSelect = "none";
+        try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+
+      function onResizeMove(e) {
+        if (!resizing) return;
+        const dx = e.clientX - resizing.startX;
+        const dy = e.clientY - resizing.startY;
+        let w = resizing.startW;
+        let h = resizing.startH;
+        if (resizing.mode === "e" || resizing.mode === "se") w = resizing.startW + dx;
+        if (resizing.mode === "s" || resizing.mode === "se") h = resizing.startH + dy;
+        setDialogSize(w, h);
+        scheduleFit();
+      }
+
+      function endResize(e) {
+        if (!resizing) return;
+        resizing = null;
+        document.body.style.userSelect = "";
+        try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (err) {}
+        scheduleFit();
+      }
+
+      dialog.querySelectorAll("[data-dg-resize]").forEach(function (handle) {
+        handle.addEventListener("pointerdown", function (e) {
+          if (e.button !== 0) return;
+          beginResize(handle.getAttribute("data-dg-resize"), e);
+        });
+        handle.addEventListener("pointermove", onResizeMove);
+        handle.addEventListener("pointerup", endResize);
+        handle.addEventListener("pointercancel", endResize);
+        handle.addEventListener("keydown", function (e) {
+          const step = e.shiftKey ? 48 : 24;
+          const rect = dialog.getBoundingClientRect();
+          let w = rect.width;
+          let h = rect.height;
+          const mode = handle.getAttribute("data-dg-resize");
+          if (e.key === "ArrowRight" && (mode === "e" || mode === "se")) w += step;
+          else if (e.key === "ArrowLeft" && (mode === "e" || mode === "se")) w -= step;
+          else if (e.key === "ArrowDown" && (mode === "s" || mode === "se")) h += step;
+          else if (e.key === "ArrowUp" && (mode === "s" || mode === "se")) h -= step;
+          else return;
+          e.preventDefault();
+          setDialogSize(w, h);
+          scheduleFit();
+        });
+      });
+
+      if (typeof ResizeObserver === "function") {
+        const ro = new ResizeObserver(function () {
+          if (dialog.open || dialog.hasAttribute("open")) scheduleFit();
+        });
+        ro.observe(dialog);
+        ro.observe(stage);
+      }
+
+      function pageTheme() {
+        return (typeof window.__spCurrentTheme === "function" ? window.__spCurrentTheme() : null)
+          || (document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light");
+      }
+
+      function themeBg() {
+        const css = getComputedStyle(document.documentElement);
+        return (css.getPropertyValue("--lq-png-bg").trim()
+          || css.getPropertyValue("--lq-diagram-bg").trim()
+          || (pageTheme() === "dark" ? "#0e2a35" : "#f6f4ee"));
+      }
+
+      function svgPixelSize(svg) {
+        const vb = (svg.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number);
+        const w = Number(svg.getAttribute("width")) || (vb.length === 4 ? vb[2] : 0) || 1200;
+        const h = Number(svg.getAttribute("height")) || (vb.length === 4 ? vb[3] : 0) || 800;
+        return { w: w, h: h, vb: vb };
+      }
+
+      // Mermaid htmlLabels live in foreignObject HTML and depend on page CSS.
+      // Standalone SVG→Image→canvas drops those styles, so PNG text vanishes.
+      function copyComputedStyles(liveRoot, cloneRoot) {
+        const liveNodes = [liveRoot].concat(Array.from(liveRoot.querySelectorAll("*")));
+        const cloneNodes = [cloneRoot].concat(Array.from(cloneRoot.querySelectorAll("*")));
+        const props = [
+          "color", "fill", "stroke", "stroke-width", "opacity",
+          "font", "font-family", "font-size", "font-weight", "font-style", "letter-spacing",
+          "line-height", "text-anchor", "text-align", "dominant-baseline",
+          "background", "background-color", "border", "border-radius",
+          "padding", "margin", "display", "align-items", "justify-content",
+          "white-space", "word-wrap", "overflow-wrap", "width", "height", "max-width",
+          "box-sizing", "overflow"
+        ];
+        for (let i = 0; i < liveNodes.length && i < cloneNodes.length; i++) {
+          const live = liveNodes[i];
+          const clone = cloneNodes[i];
+          if (!live || !clone || live.tagName !== clone.tagName) continue;
+          try {
+            const cs = window.getComputedStyle(live);
+            const chunks = [];
+            for (let p = 0; p < props.length; p++) {
+              const val = cs.getPropertyValue(props[p]);
+              if (!val || val === "auto" || val === "normal" || val === "none") continue;
+              if (val === "rgba(0, 0, 0, 0)" || val === "transparent") continue;
+              chunks.push(props[p] + ":" + val);
+            }
+            if (/^(div|span|p|foreignObject|text|tspan)$/i.test(live.tagName)) {
+              chunks.push("font-family:" + (cs.fontFamily || "Manrope, system-ui, sans-serif"));
+              chunks.push("font-size:" + (cs.fontSize || "16px"));
+              chunks.push("color:" + (cs.color || (pageTheme() === "dark" ? "#f6f4ee" : "#071c24")));
+              chunks.push("line-height:" + (cs.lineHeight || "1.3"));
+              chunks.push("white-space:" + (cs.whiteSpace || "normal"));
+            }
+            if (chunks.length) {
+              const prev = clone.getAttribute("style") || "";
+              clone.setAttribute("style", (prev ? prev.replace(/;?\s*$/, ";") : "") + chunks.join(";"));
+            }
+          } catch (err) {}
+        }
+        cloneRoot.querySelectorAll("foreignObject > *").forEach(function (el) {
+          if (!el.getAttribute("xmlns")) el.setAttribute("xmlns", "http://www.w3.org/1999/xhtml");
+        });
+      }
+
+      function themedExportSvg(opts) {
+        opts = opts || {};
+        if (!sourceSvg) return null;
+        const clone = sourceSvg.cloneNode(true);
+        clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        clone.setAttribute("xmlns:xlink", "http://www.w3.org/1999/xlink");
+        if (opts.inlineStyles !== false) copyComputedStyles(sourceSvg, clone);
+        const size = svgPixelSize(clone);
+        let w = size.w;
+        let h = size.h;
+        const vb = size.vb;
+        if (!clone.getAttribute("viewBox")) clone.setAttribute("viewBox", "0 0 " + w + " " + h);
+        const bg = themeBg();
+        const existing = clone.querySelector("[data-sp-export-bg]");
+        if (existing) existing.parentNode.removeChild(existing);
+        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("data-sp-export-bg", "1");
+        rect.setAttribute("x", vb.length === 4 ? String(vb[0]) : "0");
+        rect.setAttribute("y", vb.length === 4 ? String(vb[1]) : "0");
+        rect.setAttribute("width", String(w));
+        rect.setAttribute("height", String(h));
+        rect.setAttribute("fill", bg);
+        clone.insertBefore(rect, clone.firstChild);
+        const style = document.createElementNS("http://www.w3.org/2000/svg", "style");
+        style.textContent = "text,tspan{font-family:Manrope,system-ui,sans-serif} .nodeLabel,.edgeLabel,.label{font-family:Manrope,system-ui,sans-serif}";
+        clone.insertBefore(style, rect.nextSibling);
+        clone.setAttribute("data-theme", pageTheme());
+        return clone;
+      }
+
+      function serializeSvg(svg) {
+        return '<?xml version="1.0" encoding="UTF-8"?>\n' + new XMLSerializer().serializeToString(svg);
+      }
+
+      function exportName(ext) {
+        return fileBase + "-" + pageTheme() + "." + ext;
+      }
+
+      function triggerDownload(blob, name) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        a.rel = "noopener";
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500);
+      }
+
+      function loadSvgImage(xml) {
+        return new Promise(function (resolve, reject) {
+          const img = new Image();
+          // data: URL keeps foreignObject rasterization more reliable than blob: in Chromium
+          const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+          img.onload = function () { resolve(img); };
+          img.onerror = function () { reject(new Error("svg-image-load-failed")); };
+          img.src = url;
+        });
+      }
+
+      function paintPng(img, cssW, cssH) {
+        const pad = 48;
+        const dpr = Math.max(2, Math.min(3, window.devicePixelRatio || 2));
+        const w = Math.max(cssW || img.naturalWidth || 0, 1);
+        const h = Math.max(cssH || img.naturalHeight || 0, 1);
+        const c = document.createElement("canvas");
+        c.width = Math.ceil((w + pad * 2) * dpr);
+        c.height = Math.ceil((h + pad * 2) * dpr);
+        const ctx = c.getContext("2d");
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "high";
+        ctx.fillStyle = themeBg();
+        ctx.fillRect(0, 0, w + pad * 2, h + pad * 2);
+        ctx.drawImage(img, pad, pad, w, h);
+        return new Promise(function (resolve, reject) {
+          c.toBlob(function (blob) {
+            if (!blob) reject(new Error("png-blob-failed"));
+            else resolve(blob);
+          }, "image/png");
+        });
+      }
+
+      async function renderPngFallbackSvg() {
+        if (!exportDefinition || !window.mermaid || typeof mermaid.render !== "function") return null;
+        const baseVars = window.__spMermaidThemeVars || { fontFamily: "Manrope, system-ui, sans-serif", fontSize: "15px" };
+        mermaid.initialize({
+          startOnLoad: false,
+          theme: "base",
+          securityLevel: "loose",
+          htmlLabels: false,
+          flowchart: {
+            useMaxWidth: false,
+            htmlLabels: false,
+            curve: "basis",
+            padding: 18,
+            nodeSpacing: 42,
+            rankSpacing: 56,
+            wrappingWidth: 160
+          },
+          themeVariables: Object.assign({}, baseVars, { fontSize: "16px" })
+        });
+        const id = "dg-png-" + Date.now();
+        const result = await mermaid.render(id, exportDefinition);
+        const wrap = document.createElement("div");
+        wrap.innerHTML = result.svg;
+        const svg = wrap.querySelector("svg");
+        const junk = document.getElementById(id);
+        if (junk && junk.parentNode) junk.parentNode.removeChild(junk);
+        if (!svg) return null;
+        // Keep display SVG as-is; only build an export clone from this fallback tree
+        const prepared = prepareSvg(svg);
+        const clone = prepared.cloneNode(true);
+        clone.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+        const size = svgPixelSize(clone);
+        const bg = themeBg();
+        const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        rect.setAttribute("data-sp-export-bg", "1");
+        rect.setAttribute("x", "0");
+        rect.setAttribute("y", "0");
+        rect.setAttribute("width", String(size.w));
+        rect.setAttribute("height", String(size.h));
+        rect.setAttribute("fill", bg);
+        clone.insertBefore(rect, clone.firstChild);
+        return clone;
+      }
+
+      function downloadSvg() {
+        const themed = themedExportSvg({ inlineStyles: true });
+        if (!themed) return;
+        triggerDownload(new Blob([serializeSvg(themed)], { type: "image/svg+xml;charset=utf-8" }), exportName("svg"));
+      }
+
+      async function downloadPng() {
+        if (!sourceSvg) return;
+        const btn = dialog.querySelector('[data-dg="download-png"]');
+        const prev = btn ? btn.textContent : "";
+        if (btn) { btn.disabled = true; btn.textContent = "…"; }
+        try {
+          if (document.fonts && document.fonts.ready) await document.fonts.ready;
+          let exportSvg = themedExportSvg({ inlineStyles: true });
+          let size = svgPixelSize(exportSvg);
+          let img;
+          try {
+            img = await loadSvgImage(serializeSvg(exportSvg));
+          } catch (err) {
+            exportSvg = await renderPngFallbackSvg();
+            if (!exportSvg) throw err;
+            size = svgPixelSize(exportSvg);
+            img = await loadSvgImage(serializeSvg(exportSvg));
+          }
+          // Prefer explicit SVG width/height — naturalWidth is often 0 for SVG data URLs
+          const cssW = size.w || img.naturalWidth || 1200;
+          const cssH = size.h || img.naturalHeight || 800;
+          let blob = await paintPng(img, cssW, cssH);
+          // If raster came out tiny/empty-ish, retry with SVG-text labels (no foreignObject)
+          if (blob.size < 2500 && exportDefinition) {
+            const fallback = await renderPngFallbackSvg();
+            if (fallback) {
+              const fs = svgPixelSize(fallback);
+              const fimg = await loadSvgImage(serializeSvg(fallback));
+              blob = await paintPng(fimg, fs.w, fs.h);
+            }
+          }
+          triggerDownload(blob, exportName("png"));
+        } catch (err) {
+          console.error("PNG export failed", err);
+          try {
+            const fallback = await renderPngFallbackSvg();
+            if (!fallback) return;
+            const fs = svgPixelSize(fallback);
+            const fimg = await loadSvgImage(serializeSvg(fallback));
+            const blob = await paintPng(fimg, fs.w, fs.h);
+            triggerDownload(blob, exportName("png"));
+          } catch (err2) {
+            console.error("PNG fallback failed", err2);
+          }
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = prev || "PNG"; }
+        }
+      }
+
+      async function toggleFullscreen() {
+        try {
+          if (!document.fullscreenElement) {
+            await stage.requestFullscreen();
+            stage.classList.add("is-fs");
+            fsBtn.textContent = L.exitFs;
+          } else {
+            await document.exitFullscreen();
+            stage.classList.remove("is-fs");
+            fsBtn.textContent = L.fullscreen;
+          }
+        } catch (err) {
+          stage.classList.toggle("is-fs");
+          fsBtn.textContent = stage.classList.contains("is-fs") ? L.exitFs : L.fullscreen;
+        }
+        requestAnimationFrame(function () {
+          requestAnimationFrame(fitToStage);
+        });
+      }
+
+      dialog.addEventListener("click", function (e) {
+        const btn = e.target.closest("[data-dg]");
+        if (!btn) return;
+        const act = btn.getAttribute("data-dg");
+        if (act === "close") closeDialog();
+        else if (act === "zoom-in") { scale = Math.min(8, scale * 1.2); applyTransform(); }
+        else if (act === "zoom-out") { scale = Math.max(0.2, scale / 1.2); applyTransform(); }
+        else if (act === "reset") resetView();
+        else if (act === "fullscreen") toggleFullscreen();
+        else if (act === "download-svg") downloadSvg();
+        else if (act === "download-png") downloadPng();
+      });
+
+      dialog.addEventListener("cancel", function (e) {
+        e.preventDefault();
+        closeDialog();
+      });
+
+      document.addEventListener("fullscreenchange", function () {
+        if (!document.fullscreenElement) {
+          stage.classList.remove("is-fs");
+          fsBtn.textContent = L.fullscreen;
+        }
+        requestAnimationFrame(function () {
+          requestAnimationFrame(fitToStage);
+        });
+      });
+
+      window.addEventListener("resize", function () {
+        if (!(dialog.open || dialog.hasAttribute("open"))) return;
+        const vp = viewportBox();
+        const rect = dialog.getBoundingClientRect();
+        setDialogSize(Math.min(rect.width, vp.w - 8), Math.min(rect.height, vp.h - 8));
+        setDialogPos(rect.left, rect.top);
+        scheduleFit();
+      });
+
+      stage.addEventListener("pointerdown", function (e) {
+        if (e.button !== 0) return;
+        dragging = true;
+        px = e.clientX; py = e.clientY;
+        stage.classList.add("is-dragging");
+        stage.setPointerCapture(e.pointerId);
+      });
+      stage.addEventListener("pointermove", function (e) {
+        if (!dragging) return;
+        tx += e.clientX - px;
+        ty += e.clientY - py;
+        px = e.clientX; py = e.clientY;
+        applyTransform();
+      });
+      function endDrag(e) {
+        dragging = false;
+        stage.classList.remove("is-dragging");
+        try { stage.releasePointerCapture(e.pointerId); } catch (err) {}
+      }
+      stage.addEventListener("pointerup", endDrag);
+      stage.addEventListener("pointercancel", endDrag);
+      stage.addEventListener("wheel", function (e) {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.1 : 1 / 1.1;
+        scale = Math.min(8, Math.max(0.2, scale * factor));
+        applyTransform();
+      }, { passive: false });
+
+      function enhanceDiagrams() {
+        document.querySelectorAll(".diagram").forEach(function (box, i) {
+          if (box.querySelector(".diagram__tools")) return;
+          const svg = box.querySelector("svg");
+          if (!svg) return;
+          let heading = null;
+          let prev = box.previousElementSibling;
+          while (prev) {
+            if (prev.matches && prev.matches("h2, h3")) { heading = prev; break; }
+            prev = prev.previousElementSibling;
+          }
+          if (!heading) {
+            const section = box.closest("section");
+            heading = section && section.querySelector("h2, h3");
+          }
+          const title = (heading && heading.textContent.trim()) || (L.title + " " + (i + 1));
+          const tools = document.createElement("div");
+          tools.className = "diagram__tools";
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "diagram__btn";
+          btn.textContent = L.enlarge;
+          btn.setAttribute("aria-label", L.enlarge + ": " + title);
+          btn.addEventListener("click", function () {
+            const live = box.querySelector("svg");
+            const definition =
+              box.getAttribute("data-definition") ||
+              (box.querySelector("[data-definition]") && box.querySelector("[data-definition]").getAttribute("data-definition")) ||
+              "";
+            if (live) openWith(live, title, definition);
+          });
+          tools.appendChild(btn);
+          box.appendChild(tools);
+        });
+      }
+
+      function whenReady() {
+        const start = Date.now();
+        const tick = function () {
+          const svgs = document.querySelectorAll(".diagram svg").length;
+          const targets = document.querySelectorAll(".diagram .mermaid").length;
+          if (svgs >= targets && targets > 0) enhanceDiagrams();
+          else if (Date.now() - start < 8000) requestAnimationFrame(tick);
+          else enhanceDiagrams();
+        };
+        requestAnimationFrame(tick);
+      }
+
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", whenReady);
+      else whenReady();
+    })();
+  </script>
+</body>
+</html>
